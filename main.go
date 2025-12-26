@@ -1,6 +1,11 @@
 package main
 
-import "github.com/gin-gonic/gin"
+import (
+	_ "scaffold/config"
+	logs "scaffold/utils"
+
+	"github.com/gin-gonic/gin"
+)
 
 func main() {
 	r := gin.Default()
@@ -9,5 +14,7 @@ func main() {
 			"message": "pong",
 		})
 	})
+	logs.Info(nil, "程序启动成功")
 	r.Run() // listen and serve on 0.0.0.0:8080
+
 }
